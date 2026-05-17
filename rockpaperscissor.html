@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Projects - Rock Paper Scissor</title>
+    <link rel="shortcut icon" href="/images/faviconn.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Mulish"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins";
+        scrollbar-color: #8e8e8e #fff;
+        scrollbar-width: thin;
+      }
+      .rps-h1 {
+        color: #000000;
+        font-family: Poppins;
+        text-align: center;
+        font-size: 4vw;
+        font-weight: 800;
+        margin-bottom: 10px;
+        padding: 1% 0;
+        background-image: linear-gradient(to right, blue, pink, purple);
+      }
+      .choices {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 2% 20%;
+      }
+      .choices img {
+        width: 20%;
+        max-width: 100%;
+        height: auto;
+      }
+      .choices img:hover {
+        border-radius: 50%;
+      }
+      #rock:hover {
+        border: 5px solid #006eff;
+      }
+      #paper:hover {
+        border: 5px solid #ff009d;
+      }
+      #scissor:hover {
+        border: 5px solid #c800ff;
+      }
+
+      .score-board {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        padding: 0 30%;
+      }
+      .score-board p {
+        color: #000000;
+        font-family: Mulish;
+        text-align: center;
+        font-size: 3vw;
+        font-weight: 500;
+        line-height: 1.5;
+        margin-bottom: 0px;
+      }
+      .reset {
+        font-size: 3vw;
+        font-weight: 500;
+        line-height: 1.5;
+        background: -webkit-linear-gradient(45deg, blue, pink, purple);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .reset:hover {
+        background: -webkit-linear-gradient(150deg, blue, pink, purple);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        cursor: pointer;
+      }
+      .msg-container {
+        text-align: center;
+      }
+      #msg {
+        padding: 5px 10px;
+        font-size: 2.5vw;
+        background-color: none;
+        margin-right: 10px;
+        border-width: 2px;
+        border-style: solid;
+        border-image: linear-gradient(to right, blue, pink, purple) 1;
+      }
+    </style>
+  </head>
+  <body>
+    <nav style="position: relative">
+      <h3><a href="index.html">Talha Ahmer</a></h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <h1 class="rps-h1">Rock Paper Scissor</h1>
+    <div class="choices">
+      <img src="images/rock.png" alt="/rock.png" class="choice" id="rock" />
+      <img src="images/paper.png" alt="/paper.png" class="choice" id="paper" />
+      <img
+        src="images/scissor.png"
+        alt="/scissor.png"
+        class="choice"
+        id="scissor"
+      />
+    </div>
+    <div class="score-board">
+      <div class="score">
+        <p id="user-score">0</p>
+        <p>You</p>
+      </div>
+      <div class="reset">
+        <i class="fa fa-refresh" aria-hidden="true"></i>
+      </div>
+      <div class="score">
+        <p id="comp-score">0</p>
+        <p>Comp</p>
+      </div>
+    </div>
+    <div class="msg-container">
+      <button id="msg">Pick your move</button>
+    </div>
+    <script>
+      let userScore = 0;
+      let compScore = 0;
+
+      const choices = document.querySelectorAll(".choice");
+      const msg = document.querySelector("#msg");
+
+      const userScorePara = document.querySelector("#user-score");
+      const compScorePara = document.querySelector("#comp-score");
+
+      choices.forEach((choice) => {
+        choice.addEventListener("click", () => {
+          const userChoice = choice.getAttribute("id");
+          playGame(userChoice);
+        });
+      });
+
+      const genCompChoice = () => {
+        const options = ["rock", "paper", "scissor"];
+        const randIdx = Math.floor(Math.random() * 3);
+        return options[randIdx];
+      };
+
+      let drawGame = () => {
+        msg.innerText = "Game was Draw. Play again.";
+      };
+
+      let showWinner = (userWin, userChoice, compChoice) => {
+        if (userWin) {
+          userScore++;
+          userScorePara.innerText = userScore;
+          msg.innerText = "You win!";
+        } else {
+          compScore++;
+          compScorePara.innerText = compScore;
+          msg.innerText = "You lost.";
+        }
+      };
+
+      let playGame = (userChoice) => {
+        let compChoice = genCompChoice();
+
+        if (userChoice === compChoice) {
+          drawGame();
+        } else {
+          let userWin = true;
+          if (userChoice === "rock") {
+            userWin = compChoice === "paper" ? false : true;
+          } else if (userChoice === "paper") {
+            userWin = compChoice === "scissor" ? false : true;
+          } else {
+            userWin = compChoice === "rock" ? false : true;
+          }
+          showWinner(userWin);
+        }
+      };
+
+      document.querySelector("i").addEventListener("click", () => {
+        location.reload();
+      });
+    </script>
+  </body>
+</html>
